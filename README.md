@@ -1,10 +1,15 @@
 # yingshaoxo_txt_data
 
-It contains all most all txt data of yingshaoxo. (Not including github repository code)
+It contains almost all txt data of yingshaoxo. (Not including github repository code)
 
-And it also has a 'yingshaoxo_ai.py', which maybe able to bring a digital version of yingshaoxo to life. (Need a Python3.4+ that supports chinese encoding)
+And it also has a 'text_brain.py' and 'yingshaoxo_language.txt' and 'yingshaoxo_ai.py', which maybe able to bring a digital version of yingshaoxo to life. (Need a Python3.4+ that supports chinese encoding)
 
-As for the 'auto_everything', the original repository has a folder called 'example', it also has values.
+As for the 'auto_everything', the original repository has a folder called 'example', it also have values.
+
+> note: everything only works for computer in 2000 to 2026, you have to have a x86 linux that has python2.7 to python3.10 installed. (for those new systems that update everyday, i doubt if you can edit gbk txt or not. full of limitations, they took your freedom while saying it is for your safety.)
+
+> 英少xo: 没有一辈子用不联网的旧电脑的觉悟，就别想把这个项目写成强人工智能。everything surely broken. 世上聪明人越多，越危险。只有你和植物，一片祥和。
+
 
 ## The good part of hard_coding strong AI: controllable and has certainty.
 

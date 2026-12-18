@@ -1,5 +1,13 @@
 import json
 import os
+import sys
+
+
+def my_print(message="", end="\n", flush=False):
+    sys.stdout.write(str(message))
+    sys.stdout.write(end)
+    if flush == True:
+        sys.stdout.flush()
 
 
 class IO():
@@ -58,8 +66,12 @@ class IO():
         encoding
             utf-8 or ascii, ascii would be smaller for text storage
         """
-        with open(file_path, 'w', encoding=encoding, errors="ignore") as f:
-            f.write(content)
+        try:
+            with open(file_path, 'w', encoding=encoding, errors="ignore") as f:
+                f.write(content)
+        except Exception as e:
+            with open(file_path, 'w') as f:
+                f.write(content)
 
     def append(self, file_path, content):
         """
@@ -333,13 +345,13 @@ class Yingshaoxo_List():
             self.memory_slots_number = new_slots_number
             self._copy_old_items_to_new_items_based_on_memory_slots_number()
 
-    def print(self):
-        print("[", end="")
+    def print1(self):
+        my_print("[", end="")
         for i in range(self.length):
-            print(self.items[i], end="")
+            my_print(self.items[i], end="")
             if i != self.length - 1:
-                print(", ", end="")
-        print("]\n", end="")
+                my_print(", ", end="")
+        my_print("]\n", end="")
 
     def append(self, an_element):
         if self.length >= self.memory_slots_number:
@@ -529,6 +541,218 @@ class Yingshaoxo_Dict():
             hash_id = self._get_yingshaoxo_hash_id_of_a_string_for_the_first_level(key)
             a_dict = self.key_and_value_distribution_list[hash_id]
             return a_dict.has_key(key)
+
+
+class Yingshaoxo_Single_File_Dict():
+    """
+    a_dict = Yingshaoxo_Single_File_Dict("./memory.txt")
+
+    a_dict.set_value_by_key(key, value)
+    a_dict.get_value_by_key(key)
+    a_dict.has_key(key)
+    a_dict.delete_a_key(key)
+    a_dict.get_keys()
+    a_dict.clear()
+    """
+    def __init__(self, path="./memory.txt"):
+        self.path = path
+        self.key_and_value_splitor = "="
+        self.new_line_splitor = "\n"
+
+        try:
+            with open(self.path, "r") as f:
+                f.readline()
+        except Exception as e:
+            #print(e)
+            with open(self.path, "w") as f:
+                f.write("")
+
+        import os
+        self.os = os
+
+    def encode(self, text):
+        if type(text) == type(None):
+            return "none_"
+        elif type(text) == bytes:
+            try:
+                #python3
+                return "bytes_"+"_".join([str(int(one)) for one in text])
+            except Exception as e:
+                #python2
+                return "bytes_"+"_".join([str(ord(one)) for one in text])
+        elif type(text) == str:
+            #return "str_"+"_".join([str(int(ord(one))) for one in text])
+            return "str_"+text.replace("\n","%0a").replace("=","%3d")
+        elif type(text) == int:
+            return "int_"+str(text)
+        elif type(text) == float:
+            return "float_"+str(text)
+        elif type(text) == bool:
+            return "bool_"+str(text)
+        return "none_"
+
+    def decode(self, text):
+        if text.startswith("none_"):
+            return None
+        elif text.startswith("bytes_"):
+            text = text[6:]
+            if len(text) != 0:
+                try:
+                    #python2
+                    return bytes(''.join([chr(int(one)) for one in text.split("_")]))
+                except Exception as e:
+                    #python3
+                    return bytes([int(one) for one in text.split("_")])
+            else:
+                return b""
+        elif text.startswith("str_"):
+            text = text[4:]
+            if len(text) != 0:
+                #return "".join([chr(int(one)) for one in text.split("_")])
+                return text.replace("%0a","\n").replace("%3d","=")
+            else:
+                return ""
+        elif text.startswith("int_"):
+            return int(text[4:])
+        elif text.startswith("float_"):
+            return float(text[6:])
+        elif text.startswith("bool_"):
+            return bool(text[5:])
+        return None
+
+    def get_file_max_line_number(self, file_path):
+        index = 0
+        with open(file_path, "r") as input_file:
+            while True:
+                current_line = input_file.readline()
+                if current_line == None:
+                    break
+                if current_line == "":
+                    break
+                index += 1
+        return index
+
+    def read_a_line_in_file(self, file_path, line_index):
+        index = 0
+        with open(file_path, "r") as input_file:
+            while True:
+                current_line = input_file.readline()
+                if current_line == None:
+                    break
+                if current_line == "":
+                    break
+                if index == line_index:
+                    return current_line
+                index += 1
+        return None
+
+    def modify_a_line_in_file(self, file_path, line_index, new_content, delete=False, add=False):
+        temp_path = file_path + ".tmp"
+        index = 0
+        modified = False
+        with open(file_path, "r") as input_file:
+            with open(temp_path, "w") as output_file:
+                while True:
+                    current_line = input_file.readline()
+                    if current_line == None:
+                        break
+                    if current_line == "":
+                        break
+                    if index == line_index:
+                        if add == True:
+                            output_file.write(current_line)
+                            output_file.write(new_content)
+                            modified = True
+                        else:
+                            if delete == False:
+                                output_file.write(new_content)
+                                modified = True
+                    else:
+                        output_file.write(current_line)
+                    index += 1
+        self.os.remove(file_path)
+        self.os.rename(temp_path, file_path)
+
+        if delete == False:
+            if modified == False:
+                with open(file_path, "a") as output_file:
+                    output_file.write(new_content)
+
+    def set_value_by_key(self, key, value):
+        new_key = self.encode(key)
+        new_value = self.encode(value)
+        line_index = self.get_key_line_index(new_key)
+        if line_index != -1:
+            # modifying
+            self.modify_a_line_in_file(self.path, line_index, new_key + "=" + new_value + "\n", delete=False, add=False)
+        else:
+            # add new
+            with open(self.path, "a") as f:
+                f.write(new_key + "=" + new_value + "\n")
+
+    def get_key_line_index(self, fake_key):
+        with open(self.path, "r") as f:
+            index = 0
+            while True:
+                a_line = f.readline()
+                if a_line == None:
+                    break
+                elif a_line == "":
+                    break
+                if (fake_key + "=") in a_line:
+                    return index
+                index += 1
+        return -1
+
+    def has_key(self, key):
+        new_key = self.encode(key)
+        index = self.get_key_line_index(new_key)
+        if index == -1:
+            return False
+        return True
+
+    def get_value_by_key(self, key):
+        new_key = self.encode(key)
+        with open(self.path, "r") as f:
+            while True:
+                a_line = f.readline()
+                if a_line == None:
+                    break
+                elif a_line == "":
+                    break
+                if (new_key + "=") in a_line:
+                    return self.decode(a_line.split("=")[1].strip())
+        return None
+
+    def delete_a_key(self, key):
+        new_key = self.encode(key)
+        line_index = self.get_key_line_index(new_key)
+        if line_index != -1:
+            self.modify_a_line_in_file(self.path, line_index, "", delete=True, add=False)
+
+    def get_keys(self):
+        key_list = []
+        with open(self.path, "r") as f:
+            while True:
+                a_line = f.readline()
+                if a_line == None:
+                    break
+                elif a_line == "":
+                    break
+                if "=" in a_line:
+                    key_list.append(self.decode(a_line.split("=")[0]))
+        return key_list
+
+    def clear(self):
+        self.loads("")
+
+    def dumps(self):
+        with open(self.path, "r") as f:
+            return f.read()
+
+    def loads(self, a_string):
+        with open(self.path, "w") as f:
+            return f.write(a_string)
 
 
 class Yingshaoxo_Pure_String_Dict():
@@ -1032,14 +1256,14 @@ if __name__ == "__main__":
     """
     """
     a_list = Yingshaoxo_List()
-    a_list.print()
+    a_list.print1()
     a_list.append(1)
     a_list.append(2)
     a_list.append(3)
-    a_list.print()
+    a_list.print1()
     print(a_list.index(3))
     a_list.set(2,'hi')
-    a_list.print()
+    a_list.print1()
     a_list.delete(0)
     a_list.print()
     a_list.insert(0, 0)

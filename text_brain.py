@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # forget about the punctuation to get real talking stability.
 
 import os
@@ -5,10 +6,14 @@ from auto_everything.terminal import Terminal
 terminal = Terminal()
 from auto_everything.string_ import String
 string_ = String()
+from auto_everything.io import Yingshaoxo_Single_File_Dict
+#from yingshaoxo_python import run_python_code, inject_global_functions
+#import traceback
 
 intelligent_source = "./yingshaoxo_language.txt"
 magic_splitor = "__**__**__yingshaoxo_is_the_top_one__**__**__"
-note_path = "./yingshaoxo/temporary_memory.txt"
+note_path = "./yingshaoxo/temporary_note.txt"
+memory_path = "./yingshaoxo/temporary_memory.txt"
 hidden_conscious_dict = {
     "language_type": "english",
     "input_text": "",
@@ -16,10 +21,7 @@ hidden_conscious_dict = {
     "index": 0,
     "end_index": 0,
 }
-memory_dict = {
-    "task_list": [],
-    "result": "",
-}
+memory_dict = Yingshaoxo_Single_File_Dict(memory_path)
 
 def speak(a_string):
     #terminal.run_command("espeak '" + a_string + "'")
@@ -33,7 +35,10 @@ def print2(a_string):
     speak(a_string)
 
 def input1(a_string):
-    return input(a_string)
+    try:
+        return raw_input(a_string)
+    except Exception as e:
+        return input(a_string)
 
 def input2(a_string):
     speak(a_string)
@@ -66,10 +71,10 @@ def switch_you_and_me(a_string):
     return string_.switch_you_and_me(a_string)
 
 def add(key, value):
-    memory_dict[key] = value
+    memory_dict.set_value_by_key(key, value)
 
 def get(key):
-    result = memory_dict.get(key)
+    result = memory_dict.get_value_by_key(key)
     if result == None:
         return ""
     return result
@@ -122,6 +127,31 @@ def previous_word():
             return ""
         word = hidden_conscious_dict["input_word_list"][current_index-2]
     return word
+
+def order_words_match(source_string, keyword_list_or_string):
+    """
+    use a pen to write down what you want to do first
+        ["write down", "you", "do"], return True
+        "write you do", return True
+        "write pen do", return False
+    """
+    if type(keyword_list_or_string) == str:
+        keyword_list_or_string = keyword_list_or_string.split(" ")
+    last_index = 0
+    for keyword in keyword_list_or_string:
+        last_index = source_string.find(keyword, last_index)
+        if last_index == -1:
+            return False
+    return True
+
+def words_match(source_string, keyword_list_or_string):
+    # if all keywords splited by space in string, we return True
+    if type(keyword_list_or_string) == str:
+        keyword_list_or_string = keyword_list_or_string.split(" ")
+    for keyword in keyword_list_or_string:
+        if keyword not in source_string:
+            return False
+    return True
 
 def string_after(source_string, a_string):
     index = source_string.find(a_string)
@@ -350,6 +380,13 @@ def get_useful_part_of_text(input_text, strict=True):
     result_list = new_list
     return " ".join(result_list)
 
+def yingshaoxo_exec(some_code):
+    exec(some_code)
+    return
+    # actually could use tcp to send to super_computer, so that for your local computer, it takes 100000 seconds to run some_code, but super computer only need 0.1 second
+    # or it could get information from a 1995 year offline linux, which simply works
+    # run_python_code(some_code)
+
 def single_word_analyze_and_operation():
     current_word = hidden_conscious_dict["input_word_list"][hidden_conscious_dict["index"]]
     if current_word == " ":
@@ -372,9 +409,10 @@ def single_word_analyze_and_operation():
                     #print1(a_part)
                     code = "\n".join(a_part.split("\n")[1:])
                     try:
-                        exec(code)
+                        yingshaoxo_exec(code)
                     except Exception as e:
                         print1(e)
+                        #traceback.print_exc()
                     break
                 a_part = ""
             else:
@@ -394,8 +432,37 @@ def run(a_string, id="yingshaoxo"):
         single_word_analyze_and_operation()
         hidden_conscious_dict["index"] += 1
 
+#inject_global_functions({
+#    "speak": speak,
+#    "print1": print1,
+#    "print2": print2,
+#    "input1": input1,
+#    "input2": input2,
+#    "switch_you_and_me": switch_you_and_me,
+#    "add": add,
+#    "get": get,
+#    "next_string": next_string,
+#    "previous_string": previous_string,
+#    "previous_string_is": previous_string_is,
+#    "next_string_is": next_string_is,
+#    "next_word": next_word,
+#    "previous_word": previous_word,
+#    "order_words_match": order_words_match,
+#    "words_match": words_match,
+#    "string_after": string_after,
+#    "jump_to": jump_to,
+#    "skip_text": skip_text,
+#    "go_to_line_end": go_to_line_end,
+#    "api_play_a_file": api_play_a_file,
+#    "api_save_diary": api_save_diary,
+#    "api_delete_one_record_in_diary": api_delete_one_record_in_diary,
+#    "api_search_diary": api_search_diary,
+#    "get_useful_part_of_text": get_useful_part_of_text,
+#    "run": run
+#})
+
 if __name__ == "__main__":
     while True:
         input_string = input1("___\n\nwhat you want to say? ").strip()
-        print()
+        print("")
         output_string = run(input_string)

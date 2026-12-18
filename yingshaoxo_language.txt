@@ -95,7 +95,7 @@ ___
 
 .
 
-if ((next_word() == "") or (next_word() not in "01234567890")):
+if ((next_word() == "") or (not(next_word() in "01234567890"))):
     useful_text = get_useful_part_of_text(previous_string().lower()+".")
     api_save_diary(useful_text)
     print2("rememberd:" + useful_text)
@@ -137,7 +137,7 @@ ___
 me
 
 if "help" == previous_word():
-    response = input2("why you need to '" + next_string() + "'? is that really necessary? ").strip()
+    response = input2("why you need to '" + next_string().strip() + "'? is that really necessary? ").strip()
     if "yes" in response:
         print2("ok, got it. now you do it by yourself. because that is the most reliable way.")
     else:
@@ -152,7 +152,8 @@ ___
 
 repeat
 
-print2(next_string())
+print2((next_string().strip())
+go_to_line_end()
 
 ___
 
@@ -231,6 +232,15 @@ if "can" in previous_string():
     if "you" in next_string():
         print1("yes, why not? just tell me a truth and end with dot(.)")
         go_to_line_end()
+___
+
+way
+
+if order_words_match(next_string(), ["to", "improve", "myself"]):
+    print1("use pen and paper to write down your thinking, your knowledge, your goal, your task, then finish them one by one.")
+elif words_match(next_string(), "to make money ?"):
+    print1("take a paper, write down the '1 money', then you got your money, then try to use it to buy something, it will work if you promise your money can get your product in the future.")
+
 ___
 
 shi
