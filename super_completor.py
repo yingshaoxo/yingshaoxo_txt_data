@@ -1,3 +1,4 @@
+# most of the time, the completor that has no "if-else" inside are stupid
 import random
 import time
 import json

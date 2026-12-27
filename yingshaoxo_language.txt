@@ -250,6 +250,9 @@ if previous_string_is("shen me "):
     if ("?" not in next_string()):
         result = api_search_diary(next_string())
         print2(result)
+elif "zhenli " in previous_string():
+    if next_string_is(" shenme"):
+        print2("truth is a thing that really happend. zhenli is a piece of code you sure if you follow it, it will leads you to the goal.")
 ___
 
 zhu
@@ -298,3 +301,31 @@ jiaoshuohua
 print2("maybe you should write some code to help to do the record and replay.")
 
 ___
+
+shihou
+
+if previous_string_is("shenme "):
+    if "xihuan" in next_string():
+        if " xie daima" in next_string():
+            print2("when i was young. at that time, i think if you know programming, your thinking would be more accurate than before. by learing programming, generally, after 5 years, your mathematics skill would get better.")
+
+___
+
+
+think
+
+if "why you " in previous_string():
+    if " diary " in next_string():
+        if "is important" in next_string():
+            print2("diary is history. a history has minimum information to know what happend before. and the history is experience. experience is knowledge. knowledge can help you create things, and also reduce lose. get cheated will cause lost.")
+
+___
+
+hua
+
+if "ni " in previous_string():
+    if "xiang" in next_string():
+        if " shuo" in next_string():
+            print2("haha, just watch my diary, it may got more than 40000 sentences to say. i think it will do you good when you are young. and it definitely understandable in 1998~2026 years. language get polluted quickly by bad people, who knows what will happen?")
+___
+

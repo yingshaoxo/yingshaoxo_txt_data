@@ -1,0 +1,21 @@
+jiaobaba
+
+speak("baba")
+___
+
+jiaomama
+
+speak("mama")
+___
+
+jiaojisheng
+
+for i in range(3):
+    speak(next_word())
+
+___
+
+nitingdaolesha
+
+speak("wotingdaole " + previous_string())
+___

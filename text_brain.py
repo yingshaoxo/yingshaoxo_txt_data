@@ -12,8 +12,8 @@ from auto_everything.io import Yingshaoxo_Single_File_Dict
 
 intelligent_source = "./yingshaoxo_language.txt"
 magic_splitor = "__**__**__yingshaoxo_is_the_top_one__**__**__"
-note_path = "./yingshaoxo/temporary_note.txt"
-memory_path = "./yingshaoxo/temporary_memory.txt"
+note_path = "./temporary_note.txt"
+memory_path = "./temporary_memory.txt"
 hidden_conscious_dict = {
     "language_type": "english",
     "input_text": "",
@@ -79,11 +79,19 @@ def get(key):
         return ""
     return result
 
-def next_string():
-    return "".join(hidden_conscious_dict["input_word_list"][hidden_conscious_dict["index"]+1:])
+def next_string(until=""):
+    temp_string = "".join(hidden_conscious_dict["input_word_list"][hidden_conscious_dict["index"]+1:])
+    if until == "":
+        return temp_string
+    else:
+        return temp_string.split(until)[0]
 
 def previous_string(until=""):
-    return "".join(hidden_conscious_dict["input_word_list"][:hidden_conscious_dict["index"]])
+    temp_string = "".join(hidden_conscious_dict["input_word_list"][:hidden_conscious_dict["index"]])
+    if until == "":
+        return temp_string
+    else:
+        return temp_string.split(until)[-1]
 
 def previous_string_is(a_string):
     word_list = split_sentence_into_words_list(a_string)
@@ -382,10 +390,9 @@ def get_useful_part_of_text(input_text, strict=True):
 
 def yingshaoxo_exec(some_code):
     exec(some_code)
-    return
     # actually could use tcp to send to super_computer, so that for your local computer, it takes 100000 seconds to run some_code, but super computer only need 0.1 second
     # or it could get information from a 1995 year offline linux, which simply works
-    # run_python_code(some_code)
+    #run_python_code(some_code)
 
 def single_word_analyze_and_operation():
     current_word = hidden_conscious_dict["input_word_list"][hidden_conscious_dict["index"]]
@@ -420,6 +427,7 @@ def single_word_analyze_and_operation():
 
 def run(a_string, id="yingshaoxo"):
     word_list = split_sentence_into_words_list(a_string)
+    #print(word_list)
 
     hidden_conscious_dict["input_text"] = a_string
     hidden_conscious_dict["input_word_list"] = word_list
@@ -431,6 +439,12 @@ def run(a_string, id="yingshaoxo"):
             break
         single_word_analyze_and_operation()
         hidden_conscious_dict["index"] += 1
+
+def main():
+    while True:
+        input_string = input1("___\n\nwhat you want to say? ").strip()
+        print("")
+        output_string = run(input_string)
 
 #inject_global_functions({
 #    "speak": speak,
@@ -462,7 +476,4 @@ def run(a_string, id="yingshaoxo"):
 #})
 
 if __name__ == "__main__":
-    while True:
-        input_string = input1("___\n\nwhat you want to say? ").strip()
-        print("")
-        output_string = run(input_string)
+    main()
