@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # forget about the punctuation to get real talking stability.
+# one year add one core api?
 
 import os
 from auto_everything.terminal import Terminal
@@ -211,6 +212,18 @@ def go_to_line_end(end_symbol_list=[".", "\n", "?", "!"]):
             return
         index += 1
     hidden_conscious_dict["index"] = end_index + 1
+
+def input_string():
+    return hidden_conscious_dict["input_text"]
+
+def string_finder(command, data_string):
+    #comamnd: should make a lot of code here to fit all needs for string information finding, such as "get a word after 'birth day is'", "author think what is important?", "find xxx in pattern 'xxx is important'"
+    return ""
+
+def string_editor(command, data_string):
+    #print(command, data_string)
+    #comamnd: should make a lot of code here to fit all edit needs for string, such as "switch you and me", "question to normal sentence"
+    return data_string
 
 def api_play_a_file(path):
     os.system("xdg-open " + path)
@@ -441,8 +454,15 @@ def run(a_string, id="yingshaoxo"):
         hidden_conscious_dict["index"] += 1
 
 def main():
+    last_input = ""
     while True:
         input_string = input1("___\n\nwhat you want to say? ").strip()
+
+        if input_string == "r":
+            input_string = last_input
+        else:
+            last_input = input_string
+
         print("")
         output_string = run(input_string)
 
@@ -467,6 +487,7 @@ def main():
 #    "jump_to": jump_to,
 #    "skip_text": skip_text,
 #    "go_to_line_end": go_to_line_end,
+#    "get_input_text": get_input_text,
 #    "api_play_a_file": api_play_a_file,
 #    "api_save_diary": api_save_diary,
 #    "api_delete_one_record_in_diary": api_delete_one_record_in_diary,

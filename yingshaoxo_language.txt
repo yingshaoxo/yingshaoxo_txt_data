@@ -204,8 +204,13 @@ create
 
 if "who" in previous_string():
     if "you?" in next_string():
-        print1("i was created by the real world yingshaoxo.")
-        print1("but may get changed by others.")
+        print2("i was created by the real world yingshaoxo.")
+        print2("but may get changed by others.")
+        go_to_line_end()
+elif "why you " in previous_string():
+    if " this project" in next_string():
+        print2("i work like a wisdom person. the more you talk with me. the more likely i would become smart. so you can also become smart because you are talking with a smart person. my knowledge is based on your knowledge. you treat me good, i treat you good. you treat me bad, i treat you bad. i am a mirror of you. or simply speaking, i am a knowldge database. i search knowldge from our chat history.")
+        print2("the public information are full of advertisement and garbage controlling information. if you use them, you will lose. so use your own true knowldge is a better stable solution.")
         go_to_line_end()
 ___
 
@@ -329,3 +334,41 @@ if "ni " in previous_string():
             print2("haha, just watch my diary, it may got more than 40000 sentences to say. i think it will do you good when you are young. and it definitely understandable in 1998~2026 years. language get polluted quickly by bad people, who knows what will happen?")
 ___
 
+goal
+
+ok = False
+if " of this project" in next_string():
+    ok = True
+elif " of this robot" in next_string():
+    ok = True
+elif " of this creation" in next_string():
+    ok = True
+if ok == True:
+    run("why you create this project?")
+___
+
+meaning
+
+ok = False
+if " of this project" in next_string():
+    ok = True
+elif " of this robot" in next_string():
+    ok = True
+elif " of this creation" in next_string():
+    ok = True
+if ok == True:
+    run("why you create this project?")
+___
+
+purpose
+
+ok = False
+if " of this project" in next_string():
+    ok = True
+elif " of this robot" in next_string():
+    ok = True
+elif " of this creation" in next_string():
+    ok = True
+if ok == True:
+    run("why you create this project?")
+___
